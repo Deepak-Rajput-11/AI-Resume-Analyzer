@@ -79,3 +79,8 @@ button:hover {
   color: #444;
   line-height: 1.6;
 }
+
+button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}

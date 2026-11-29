@@ -10,16 +10,20 @@ The application extracts text from PDF resumes, processes job requirements, iden
 
 The project combines traditional NLP techniques and semantic similarity to go beyond basic keyword matching.
 
-## Planned Features
+## Features
 
 - Upload resumes in PDF format.
 - Extract text from resumes.
-- Process and analyze job descriptions.
+- Process job descriptions.
 - Identify matching and missing skills.
-- Calculate resume-to-job relevance scores.
-- Use NLP and ML techniques for text similarity analysis.
-- Generate suggestions for improving resume relevance.
-- Present analysis results through a user-friendly interface.
+- Calculate skill match percentage.
+- Calculate TF-IDF-based text similarity.
+- Calculate semantic similarity using Sentence Transformers.
+- Validate user inputs on the frontend and backend.
+- Display analysis results through a web interface.
+- Provide loading feedback during resume analysis.
+
+**Note:** Resume improvement suggestions are planned for a future development stage.
 
 **Note:** Features are being implemented progressively during development.
 
@@ -170,17 +174,25 @@ The application is organized around three main components:
 - Displayed backend error messages directly in the results section.
 - Successfully tested frontend validation and normal analysis flow.
 
+### Day 13 — Frontend Loading State & Lazy Model Loading
+
+- Added a loading state during resume analysis.
+- Disabled the Analyze Resume button while processing.
+- Displayed loading feedback to the user during analysis.
+- Implemented lazy loading for the Sentence Transformers model to improve Flask startup time.
+- Reused the loaded model for subsequent analyses.
+- Verified loading behavior and resume analysis functionality.
+
 ## Upcoming Development
 
-- Develop the Flask backend functionality for resume uploads and job description input.
-- Build the frontend interface.
-- Display resume analysis results.
-- Generate resume improvement suggestions.
-- Perform application testing and debugging.
+- Generate resume improvement suggestions based on missing skills and job requirements.
+- Perform final application testing and debugging.
 - Deploy the application.
 
 ## Project Status
 
-The project currently supports PDF text extraction, text preprocessing, keyword-based skill extraction, skill matching, input validation, TF-IDF-based text similarity, and semantic similarity using Sentence Transformers.
+The application currently supports PDF resume uploads, text extraction and preprocessing, keyword-based skill extraction, skill matching, missing skill identification, input validation, TF-IDF-based text similarity, and semantic similarity using Sentence Transformers.
 
-The central analysis pipeline integrates these components and has been tested successfully. Backend application functionality, frontend development, and deployment are the next stages of development.
+The Flask backend and frontend are integrated, and analysis results are displayed through the web interface. Frontend validation, error handling, loading feedback, and lazy model loading have also been implemented.
+
+The project is currently under development, with resume improvement suggestions, final testing, and deployment remaining.

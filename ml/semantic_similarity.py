@@ -1,10 +1,15 @@
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+model = None
 
 
 def calculate_semantic_similarity(resume_text, jd_text):
+
+    global model
+
+    if model is None:
+        model = SentenceTransformer("all-MiniLM-L6-v2")
 
     embeddings = model.encode([resume_text, jd_text])
 
