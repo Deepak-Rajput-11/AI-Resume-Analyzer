@@ -52,6 +52,11 @@ form.addEventListener("submit", function (event) {
 
         <h3>Missing Skills</h3>
         <p>${data.missing_skills.join(", ")}</p>
+
+        <h3>Improvement Suggestions</h3>
+        <ul>
+          ${data.suggestions.map((suggestion) => `<li>${suggestion}</li>`).join("")}
+        </ul>
       `;
     })
     .catch((error) => {

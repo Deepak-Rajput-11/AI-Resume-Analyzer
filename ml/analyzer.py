@@ -7,6 +7,7 @@ from ml.skills import SKILLS
 from ml.skill_matcher import compare_skills, calculate_match_percentage
 from ml.text_similarity import calculate_text_similarity
 from ml.semantic_similarity import calculate_semantic_similarity
+from ml.suggestion_generator import generate_suggestions
 
 
 def analyze_resume(resume_pdf_path, jd_text):
@@ -43,6 +44,9 @@ def analyze_resume(resume_pdf_path, jd_text):
     # Calculate match percentage
     match_percentage = calculate_match_percentage(matching_skills, jd_skills)
 
+    # Generate improvement suggestions
+    suggestions = generate_suggestions(missing_skills)
+
     return {
         "resume_skills": resume_skills,
         "jd_skills": jd_skills,
@@ -51,4 +55,5 @@ def analyze_resume(resume_pdf_path, jd_text):
         "match_percentage": match_percentage,
         "text_similarity": text_similarity,
         "semantic_similarity": semantic_similarity,
+        "suggestions": suggestions,
     }

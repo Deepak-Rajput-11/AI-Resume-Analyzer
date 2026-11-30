@@ -22,6 +22,7 @@ The project combines traditional NLP techniques and semantic similarity to go be
 - Validate user inputs on the frontend and backend.
 - Display analysis results through a web interface.
 - Provide loading feedback during resume analysis.
+- Generate rule-based resume improvement suggestions based on missing skills.
 
 **Note:** Resume improvement suggestions are planned for a future development stage.
 
@@ -182,6 +183,15 @@ The application is organized around three main components:
 - Implemented lazy loading for the Sentence Transformers model to improve Flask startup time.
 - Reused the loaded model for subsequent analyses.
 - Verified loading behavior and resume analysis functionality.
+
+### Day 14 — Resume Improvement Suggestions
+
+- Created a dedicated suggestion generator module.
+- Implemented rule-based suggestions using missing resume skills.
+- Integrated suggestion generation into the central analysis pipeline.
+- Connected suggestions to the frontend.
+- Displayed improvement suggestions alongside analysis results.
+- Successfully tested suggestion generation and frontend integration.
 
 ## Upcoming Development
 
