@@ -23,6 +23,7 @@ The project combines traditional NLP techniques and semantic similarity to go be
 - Display analysis results through a web interface.
 - Provide loading feedback during resume analysis.
 - Generate rule-based resume improvement suggestions based on missing skills.
+- Generate skill-specific resume improvement suggestions using a rule-based system.
 
 **Note:** Resume improvement suggestions are planned for a future development stage.
 
@@ -192,6 +193,13 @@ The application is organized around three main components:
 - Connected suggestions to the frontend.
 - Displayed improvement suggestions alongside analysis results.
 - Successfully tested suggestion generation and frontend integration.
+
+### Day 15 — Skill-Specific Improvement Suggestions
+
+- Improved the rule-based suggestion generator with skill-specific recommendations.
+- Added a dictionary to map recognized skills to relevant improvement suggestions.
+- Implemented fallback suggestions for skills without predefined recommendations.
+- Tested skill-specific suggestions through the frontend.
 
 ## Upcoming Development
 
