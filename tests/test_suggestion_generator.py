@@ -1,0 +1,24 @@
+from ml.suggestion_generator import generate_suggestions
+
+
+def test_known_skill_suggestion():
+
+    result = generate_suggestions(["Flask"])
+
+    assert len(result) == 1
+    assert "Flask project" in result[0]
+
+
+def test_unknown_skill_fallback():
+
+    result = generate_suggestions(["Kubernetes"])
+
+    assert len(result) == 1
+    assert "Kubernetes" in result[0]
+
+
+def test_empty_missing_skills():
+
+    result = generate_suggestions([])
+
+    assert result == []

@@ -201,6 +201,17 @@ The application is organized around three main components:
 - Implemented fallback suggestions for skills without predefined recommendations.
 - Tested skill-specific suggestions through the frontend.
 
+### Day 16 – Unit Testing with Pytest
+
+- Created unit tests for the suggestion generator.
+- Tested skill-specific suggestions for known skills.
+- Tested fallback suggestions for unknown skills.
+- Tested empty missing-skills input.
+- Installed and configured Pytest in the project environment.
+- Successfully executed all 3 tests using `python -m pytest`.
+
+**Result:** All 3 tests passed.
+
 ## Upcoming Development
 
 - Generate resume improvement suggestions based on missing skills and job requirements.
