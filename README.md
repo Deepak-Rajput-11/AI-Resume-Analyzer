@@ -212,6 +212,16 @@ The application is organized around three main components:
 
 **Result:** All 3 tests passed.
 
+### Day 17 – Analyzer Integration Testing
+
+- Created automated tests for the complete resume analyzer.
+- Verified the expected result structure and data types.
+- Tested invalid resume file paths.
+- Tested empty and whitespace-only job descriptions.
+- Used Pytest to execute all analyzer integration tests.
+
+**Result:** All 3 tests passed.
+
 ## Upcoming Development
 
 - Generate resume improvement suggestions based on missing skills and job requirements.

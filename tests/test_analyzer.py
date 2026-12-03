@@ -1,20 +1,45 @@
 from ml.analyzer import analyze_resume
 
-resume_path = "Main_Resume.pdf"
 
-jd_text = """
-Python Developer
+def test_analyze_resume():
+    resume_path = "Main_Resume.pdf"
 
-Required Skills:
-Python, Flask, SQL, Django, Git, Pandas
-"""
+    jd_text = """
+    Python Developer
 
-results = analyze_resume(resume_path, jd_text)
+    Required Skills:
+    Python, Flask, SQL, Django, Git, Pandas
+    """
 
-print("Resume Skills:", results["resume_skills"])
-print("JD Skills:", results["jd_skills"])
-print("Matching Skills:", results["matching_skills"])
-print("Missing Skills:", results["missing_skills"])
-print("Match Percentage:", results["match_percentage"], "%")
-print("Text Similarity:", results["text_similarity"], "%")
-print("Semantic Similarity:", results["semantic_similarity"], "%")
+    results = analyze_resume(resume_path, jd_text)
+
+    assert "resume_skills" in results
+    assert "jd_skills" in results
+    assert "matching_skills" in results
+    assert "missing_skills" in results
+    assert "match_percentage" in results
+    assert "text_similarity" in results
+    assert "semantic_similarity" in results
+    assert "suggestions" in results
+
+    assert isinstance(results["resume_skills"], list)
+    assert isinstance(results["matching_skills"], list)
+    assert isinstance(results["missing_skills"], list)
+    assert isinstance(results["suggestions"], list)
+
+
+def test_analyze_resume_invalid_path():
+    jd_text = "Python Developer with Flask and SQL skills."
+
+    try:
+        analyze_resume("missing_resume.pdf", jd_text)
+        assert False, "Expected FileNotFoundError"
+    except FileNotFoundError:
+        assert True
+
+
+def test_analyze_resume_empty_jd():
+    import pytest
+
+    with pytest.raises(ValueError, match="Job description cannot be empty."):
+        analyze_resume("Main_Resume.pdf", "   ")
