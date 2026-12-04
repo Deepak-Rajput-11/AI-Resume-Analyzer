@@ -1,22 +1,33 @@
-import requests
+from app import app
+from io import BytesIO
 
-url = "http://127.0.0.1:5000/analyze"
+client = app.test_client()
 
-resume_path = "Main_Resume.pdf"
 
-jd_text = """
-Python Developer
+def test_analyze_resume_route():
+    jd_text = """
+    Python Developer
 
-Required Skills:
-Python, SQL, Flask, Git, Pandas
-"""
+    Required Skills:
+    Python, SQL, Flask, Git, Pandas
+    """
 
-with open(resume_path, "rb") as resume:
-    files = {"resume": resume}
+    with open("Main_Resume.pdf", "rb") as resume:
+        response = client.post(
+            "/analyze",
+            data={
+                "resume": (BytesIO(resume.read()), "Main_Resume.pdf"),
+                "jd_text": jd_text,
+            },
+            content_type="multipart/form-data",
+        )
 
-    data = {"jd_text": jd_text}
+    assert response.status_code == 200
 
-    response = requests.post(url, files=files, data=data)
+    results = response.get_json()
 
-print("Status Code:", response.status_code)
-print("Analysis Results:", response.text)
+    assert "resume_skills" in results
+    assert "matching_skills" in results
+    assert "missing_skills" in results
+    assert "match_percentage" in results
+    assert "suggestions" in results

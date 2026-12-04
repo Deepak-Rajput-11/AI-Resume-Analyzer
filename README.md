@@ -222,6 +222,16 @@ The application is organized around three main components:
 
 **Result:** All 3 tests passed.
 
+### Day 18 – Backend Testing and API Integration
+
+- Converted Flask validation checks into automated Pytest tests.
+- Converted manual API testing into automated Flask test-client testing.
+- Verified the `/analyze` route without starting the Flask development server.
+- Executed the complete project test suite.
+- Verified analyzer integration, validation, and suggestion generation.
+
+**Result:** All 11 tests passed in 19.60 seconds.
+
 ## Upcoming Development
 
 - Generate resume improvement suggestions based on missing skills and job requirements.
