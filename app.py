@@ -2,9 +2,16 @@ import tempfile
 import os
 
 from flask import Flask, request, render_template
+from werkzeug.exceptions import RequestEntityTooLarge
 from ml.analyzer import analyze_resume
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
+
+
+@app.errorhandler(RequestEntityTooLarge)
+def handle_large_file(error):
+    return "File size must not exceed 10 MB!", 413
 
 
 @app.route("/")
@@ -28,6 +35,11 @@ def analyze():
 
     if not resume.read(1):
         return "Uploaded file is empty!", 400
+
+    resume.seek(0)
+
+    if not resume.read(5).startswith(b"%PDF-"):
+        return "Invalid PDF file!", 400
 
     resume.seek(0)
 

@@ -44,3 +44,32 @@ def test_empty_file():
 
     assert response.status_code == 400
     assert b"Uploaded file is empty!" in response.data
+
+
+def test_file_too_large():
+    large_file = BytesIO(b"a" * (11 * 1024 * 1024))
+
+    response = client.post(
+        "/analyze",
+        data={
+            "resume": (large_file, "large_resume.pdf"),
+            "jd_text": "Python developer",
+        },
+        content_type="multipart/form-data",
+    )
+
+    assert response.status_code == 413
+    assert b"File size must not exceed 10 MB!" in response.data
+
+
+def test_invalid_pdf_file():
+    response = client.post(
+        "/analyze",
+        data={
+            "resume": (BytesIO(b"This is not a PDF"), "resume.pdf"),
+            "jd_text": "Python developer",
+        },
+    )
+
+    assert response.status_code == 400
+    assert b"Invalid PDF file!" in response.data

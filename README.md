@@ -232,6 +232,18 @@ The application is organized around three main components:
 
 **Result:** All 11 tests passed in 19.60 seconds.
 
+### Day 19 — Backend Security and File Validation
+
+- Added a 10 MB maximum request size limit.
+- Added custom error handling for oversized requests (413).
+- Added PDF file extension validation.
+- Added empty file validation.
+- Added PDF signature validation to reject files that are not genuine PDFs.
+- Improved upload validation before resume analysis.
+- Added automated tests for oversized and invalid PDF uploads.
+
+**Testing:** All 13 automated tests passed using `python -m pytest -v`.
+
 ## Upcoming Development
 
 - Generate resume improvement suggestions based on missing skills and job requirements.
