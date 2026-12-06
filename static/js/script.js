@@ -2,6 +2,52 @@ const form = document.querySelector("form");
 const resultsDiv = document.getElementById("results");
 const submitButton = form.querySelector("button[type='submit']");
 
+const resumeInput = document.getElementById("resume");
+const fileName = document.getElementById("file-name");
+const fileStatus = document.getElementById("file-status");
+
+resumeInput.addEventListener("change", function () {
+  const file = this.files[0];
+
+  if (file) {
+    fileName.textContent = file.name;
+    fileStatus.textContent = "PDF selected successfully";
+    fileStatus.classList.add("file-selected");
+  } else {
+    fileName.textContent = "Choose your PDF resume";
+    fileStatus.textContent = "PDF format only";
+    fileStatus.classList.remove("file-selected");
+  }
+});
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (character) => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+
+    return entities[character];
+  });
+}
+
+function createScoreCard(title, value) {
+  const score = Math.max(0, Math.min(100, Number(value) || 0));
+
+  return `
+    <div class="score-card">
+      <h3>${title}</h3>
+      <p class="score-value">${score}%</p>
+      <div class="score-bar">
+        <div class="score-fill" style="width: ${score}%"></div>
+      </div>
+    </div>
+  `;
+}
+
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
@@ -41,26 +87,64 @@ form.addEventListener("submit", function (event) {
       return response.json();
     })
     .then((data) => {
+      const matchingSkills = data.matching_skills || [];
+      const missingSkills = data.missing_skills || [];
+      const suggestions = data.suggestions || [];
+
       resultsDiv.innerHTML = `
-        <h2>Analysis Results</h2>
-        <p>Skill Match: ${data.match_percentage}%</p>
-        <p>Text Similarity: ${data.text_similarity}%</p>
-        <p>Semantic Similarity: ${data.semantic_similarity}%</p>
+        <div class="results-header">
+          <h2>Analysis Results</h2>
+          <p>Here's how your resume compares with the job description.</p>
+        </div>
 
-        <h3>Matching Skills</h3>
-        <p>${data.matching_skills.join(", ")}</p>
+        <div class="score-grid">
+          ${createScoreCard("Skill Match", data.match_percentage)}
+          ${createScoreCard("Text Similarity", data.text_similarity)}
+          ${createScoreCard("Semantic Similarity", data.semantic_similarity)}
+        </div>
 
-        <h3>Missing Skills</h3>
-        <p>${data.missing_skills.join(", ")}</p>
+        <div class="skill-groups">
 
-        <h3>Improvement Suggestions</h3>
-        <ul>
-          ${data.suggestions.map((suggestion) => `<li>${suggestion}</li>`).join("")}
-        </ul>
+          <div class="skill-card">
+            <h3>Matching Skills</h3>
+            <div class="skill-list matching-skills">
+              ${
+                matchingSkills.length
+                  ? matchingSkills
+                      .map((skill) => `<span>${escapeHTML(skill)}</span>`)
+                      .join("")
+                  : "<p>No matching skills found.</p>"
+              }
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Missing Skills</h3>
+            <div class="skill-list missing-skills">
+              ${
+                missingSkills.length
+                  ? missingSkills
+                      .map((skill) => `<span>${escapeHTML(skill)}</span>`)
+                      .join("")
+                  : "<p>No missing skills found.</p>"
+              }
+            </div>
+          </div>
+
+        </div>
+
+        <div class="suggestions-card">
+          <h3>Improvement Suggestions</h3>
+          ${
+            suggestions.length
+              ? `<ul>${suggestions.map((suggestion) => `<li>${escapeHTML(suggestion)}</li>`).join("")}</ul>`
+              : "<p>No improvement suggestions at the moment.</p>"
+          }
+        </div>
       `;
     })
     .catch((error) => {
-      resultsDiv.innerHTML = `<p>${error.message}</p>`;
+      resultsDiv.innerHTML = `<p>${escapeHTML(error.message)}</p>`;
     })
     .finally(() => {
       submitButton.disabled = false;
