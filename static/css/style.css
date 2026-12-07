@@ -1,3 +1,7 @@
+/* ========================================
+   GLOBAL
+======================================== */
+
 * {
   margin: 0;
   padding: 0;
@@ -6,265 +10,407 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f4f6fb;
+  background: #f5f5ff;
   color: #1e293b;
   min-height: 100vh;
-}
-
-/* Navbar */
-
-.navbar {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 22px 8%;
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  flex-direction: column;
 }
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: #4f46e5;
-}
-
-.nav-tag {
-  background: #eef2ff;
-  color: #4f46e5;
-  padding: 7px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-/* Main Container */
 
 .container {
-  width: 90%;
-  max-width: 850px;
-  margin: 60px auto;
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-/* Hero Section */
+/* ========================================
+   HERO SECTION
+======================================== */
 
 .hero {
-  text-align: center;
-  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 45px;
+  padding: 25px 35px;
+  margin-bottom: 28px;
+  position: relative;
+  background: linear-gradient(120deg, #f0efff, #f8f8ff);
+  border: 1px solid #e8e6ff;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(117, 101, 245, 0.07);
+  top: -115px;
+  right: -45px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(117, 101, 245, 0.05);
+  bottom: -85px;
+  left: 25%;
+}
+
+.hero-illustration {
+  flex: 0 0 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-illustration svg {
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+}
+
+.hero-content {
+  flex: 1;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-tag {
-  display: inline-block;
-  color: #4f46e5;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #5140d9;
+  background: #e8e6ff;
+  font-size: 11px;
   font-weight: bold;
-  letter-spacing: 1.5px;
-  margin-bottom: 18px;
+  letter-spacing: 1.3px;
+  padding: 8px 13px;
+  border-radius: 20px;
+  margin-bottom: 15px;
 }
 
-.hero h1 {
-  font-size: 42px;
-  line-height: 1.2;
-  margin-bottom: 18px;
-}
-
-.hero h1 span {
-  color: #4f46e5;
-}
-
-.hero p {
-  max-width: 600px;
-  margin: auto;
-  color: #64748b;
-  line-height: 1.7;
-  font-size: 16px;
-}
-
-/* Analyzer Card */
-
-.analyzer-card {
-  background: #ffffff;
-  padding: 35px;
-  border-radius: 14px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e5e7eb;
-}
-
-.section-heading {
-  margin-bottom: 30px;
-}
-
-.section-heading h2 {
-  font-size: 23px;
-  margin-bottom: 8px;
-}
-
-.section-heading p {
-  color: #64748b;
+.hero-tag-icon {
   font-size: 14px;
 }
 
-/* Form */
+.hero h1 {
+  max-width: 700px;
+  font-size: 35px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: #172033;
+  margin-bottom: 13px;
+}
 
-.form-group {
+.hero h1 span {
+  display: block;
+  color: #5948e8;
+  margin-top: 4px;
+}
+
+.hero p {
+  max-width: 620px;
+  color: #64748b;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+/* ========================================
+   DASHBOARD LAYOUT
+======================================== */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* ========================================
+   ANALYZER AND RESULTS CARDS
+======================================== */
+
+.analyzer-card,
+.results-panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(31, 41, 55, 0.045);
+}
+
+.analyzer-card {
+  padding: 28px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
   margin-bottom: 25px;
 }
 
-.form-group label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 12px;
+.section-heading h2,
+.results-heading h2 {
+  font-size: 21px;
+  margin-bottom: 6px;
 }
 
-/* Upload Box */
+.section-heading p,
+.results-heading p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   HEADING ICONS
+======================================== */
+
+.heading-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+}
+
+.heading-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.upload-heading-icon {
+  background: #eeecff;
+  color: #5948e8;
+}
+
+.results-heading-icon {
+  background: #e9f4ff;
+  color: #3984d6;
+}
+
+/* ========================================
+   FORM
+======================================== */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.label-icon {
+  color: #7565f5;
+  font-size: 16px;
+}
+
+/* ========================================
+   UPLOAD BOX
+======================================== */
 
 .upload-box {
-  border: 2px dashed #c7d2fe;
-  background: #f8faff;
-  padding: 25px;
-  border-radius: 10px;
+  border: 2px dashed #c7c3f5;
+  background: #fafaff;
+  padding: 18px 15px;
+  border-radius: 12px;
   text-align: center;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.upload-box:hover {
+  background: #f5f4ff;
+  border-color: #9185f5;
+}
+
+.upload-icon {
+  margin-bottom: 8px;
+  color: #7565f5;
+}
+
+.upload-icon svg {
+  width: 43px;
+  height: 43px;
 }
 
 .upload-box input {
+  display: block;
   max-width: 100%;
-  margin-bottom: 12px;
+  margin: 0 auto 10px;
+  font-size: 13px;
 }
 
 .upload-box p {
   font-weight: bold;
   margin-bottom: 6px;
+  font-size: 14px;
 }
 
 .upload-box span {
-  font-size: 13px;
+  font-size: 12px;
   color: #64748b;
 }
 
-/* Textarea */
+#file-name {
+  font-weight: bold;
+  color: #5948e8;
+  margin-bottom: 7px;
+  overflow-wrap: anywhere;
+}
+
+#file-status.file-selected {
+  color: #15803d;
+  font-weight: bold;
+}
+
+/* ========================================
+   TEXTAREA
+======================================== */
 
 textarea {
   width: 100%;
-  padding: 15px;
-  border: 1px solid #cbd5e1;
-  border-radius: 9px;
+  min-height: 135px;
+  padding: 14px;
+  border: 1px solid #d5d9e2;
+  border-radius: 10px;
   font-family: inherit;
   font-size: 14px;
+  line-height: 1.5;
   resize: vertical;
   outline: none;
-  transition: border 0.2s;
+  transition:
+    border 0.2s,
+    box-shadow 0.2s;
 }
 
 textarea:focus {
-  border-color: #4f46e5;
+  border-color: #7565f5;
+  box-shadow: 0 0 0 3px rgba(117, 101, 245, 0.1);
 }
 
-/* Button */
+/* ========================================
+   ANALYZE BUTTON
+======================================== */
 
 button {
   width: 100%;
-  padding: 15px;
-  background: #4f46e5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 14px;
+  background: linear-gradient(110deg, #6252ed, #5140d9);
   color: #ffffff;
   border: none;
-  border-radius: 9px;
-  font-size: 16px;
+  border-radius: 10px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
-  transition: background 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
 }
 
 button:hover {
-  background: #4338ca;
+  background: linear-gradient(110deg, #5140d9, #4232c5);
+  box-shadow: 0 5px 14px rgba(81, 64, 217, 0.2);
+  transform: translateY(-1px);
 }
 
 button:disabled {
   background: #a5a5a5;
+  box-shadow: none;
+  transform: none;
   cursor: not-allowed;
 }
 
-/* Results */
+.button-icon {
+  font-size: 17px;
+}
+
+/* ========================================
+   RESULTS PANEL
+======================================== */
+
+.results-panel {
+  padding: 28px;
+  min-height: 430px;
+}
+
+.results-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #edf0f5;
+}
 
 .results-section {
-  margin-top: 35px;
+  margin-top: 0;
 }
 
-/* Footer */
+/* ========================================
+   EMPTY RESULTS STATE
+======================================== */
 
-footer {
+.empty-state {
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  padding: 25px;
+  padding: 20px;
+}
+
+.empty-state-illustration {
+  margin-bottom: 12px;
+}
+
+.empty-state-illustration svg {
+  width: 155px;
+  height: auto;
+}
+
+.empty-state h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
   color: #64748b;
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 310px;
 }
 
-/* Responsive Design */
-
-@media (max-width: 768px) {
-  .navbar {
-    padding: 18px 5%;
-  }
-
-  .container {
-    width: 92%;
-    margin: 40px auto;
-  }
-
-  .hero h1 {
-    font-size: 34px;
-  }
-
-  .analyzer-card {
-    padding: 25px;
-  }
-}
-
-@media (max-width: 480px) {
-  .navbar {
-    padding: 16px 5%;
-  }
-
-  .logo {
-    font-size: 20px;
-  }
-
-  .container {
-    margin: 30px auto;
-  }
-
-  .hero h1 {
-    font-size: 29px;
-  }
-
-  .hero p {
-    font-size: 14px;
-  }
-
-  .analyzer-card {
-    padding: 20px;
-  }
-
-  .section-heading h2 {
-    font-size: 20px;
-  }
-
-  .upload-box {
-    padding: 20px 12px;
-  }
-
-  textarea {
-    font-size: 14px;
-  }
-
-  footer {
-    padding: 20px 12px;
-    line-height: 1.6;
-  }
-}
-
-/* Results Header */
+/* ========================================
+   RESULTS HEADER
+======================================== */
 
 .results-header {
-  margin-bottom: 25px;
+  margin: 22px 0;
 }
 
 .results-header h2 {
@@ -277,33 +423,35 @@ footer {
   font-size: 14px;
 }
 
-/* Score Cards */
+/* ========================================
+   SCORE CARDS
+======================================== */
 
 .score-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-bottom: 25px;
+  gap: 15px;
+  margin: 20px 0 25px;
 }
 
 .score-card {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: #fafaff;
+  border: 1px solid #e8e6ff;
   border-radius: 12px;
-  padding: 22px;
+  padding: 20px;
 }
 
 .score-card h3 {
   color: #64748b;
-  font-size: 14px;
-  margin-bottom: 15px;
+  font-size: 13px;
+  margin-bottom: 13px;
 }
 
 .score-value {
-  font-size: 29px;
+  font-size: 27px;
   font-weight: bold;
-  color: #4f46e5;
-  margin-bottom: 15px;
+  color: #5948e8;
+  margin-bottom: 13px;
 }
 
 .score-bar {
@@ -315,17 +463,19 @@ footer {
 
 .score-fill {
   height: 100%;
-  background: #4f46e5;
+  background: #7565f5;
   border-radius: 10px;
 }
 
-/* Skill Cards */
+/* ========================================
+   SKILL CARDS
+======================================== */
 
 .skill-groups {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  margin-bottom: 25px;
+  gap: 16px;
+  margin-bottom: 22px;
 }
 
 .skill-card,
@@ -333,13 +483,13 @@ footer {
   background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
-  padding: 24px;
+  padding: 22px;
 }
 
 .skill-card h3,
 .suggestions-card h3 {
-  font-size: 17px;
-  margin-bottom: 18px;
+  font-size: 16px;
+  margin-bottom: 16px;
 }
 
 .skill-list {
@@ -351,7 +501,7 @@ footer {
 .skill-list span {
   padding: 8px 12px;
   border-radius: 20px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: bold;
 }
 
@@ -365,7 +515,9 @@ footer {
   color: #b91c1c;
 }
 
-/* Suggestions */
+/* ========================================
+   SUGGESTIONS
+======================================== */
 
 .suggestions-card ul {
   padding-left: 20px;
@@ -375,6 +527,7 @@ footer {
   color: #475569;
   margin-bottom: 12px;
   line-height: 1.6;
+  font-size: 14px;
 }
 
 .suggestions-card p,
@@ -383,26 +536,334 @@ footer {
   font-size: 14px;
 }
 
-/* Results Responsive Design */
+/* ========================================
+   FOOTER
+======================================== */
 
-@media (max-width: 768px) {
-  .score-grid {
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 12px 15px;
+  color: #64748b;
+  font-size: 12px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.footer-line {
+  width: 45px;
+  height: 1px;
+  background: #d9d9ee;
+}
+
+.footer-icon {
+  color: #7565f5;
+}
+
+/* ========================================
+   DESKTOP COMPACT LAYOUT
+======================================== */
+
+@media (min-width: 901px) {
+  .container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  .hero {
+    padding: 12px 28px;
+    gap: 28px;
+    margin-bottom: 14px;
+  }
+
+  .hero-illustration {
+    flex-basis: 175px;
+  }
+
+  .hero-illustration svg {
+    max-width: 175px;
+  }
+
+  .hero-tag {
+    margin-bottom: 8px;
+    padding: 6px 11px;
+  }
+
+  .hero h1 {
+    font-size: 31px;
+    line-height: 1.12;
+    margin-bottom: 8px;
+  }
+
+  .hero p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .dashboard {
+    gap: 16px;
+  }
+
+  .analyzer-card,
+  .results-panel {
+    padding: 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 11px;
+  }
+
+  .form-group label {
+    margin-bottom: 7px;
+  }
+
+  .upload-box {
+    padding: 9px;
+  }
+
+  .upload-icon {
+    margin-bottom: 4px;
+  }
+
+  .upload-icon svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .upload-box input {
+    margin-bottom: 6px;
+  }
+
+  textarea {
+    height: 85px;
+    min-height: 85px;
+    padding: 10px;
+  }
+
+  button {
+    padding: 11px;
+  }
+
+  .results-panel {
+    min-height: 370px;
+  }
+
+  .empty-state {
+    min-height: 250px;
+  }
+
+  .empty-state-illustration svg {
+    width: 125px;
+  }
+
+  footer {
+    padding: 8px 15px;
+  }
+}
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+  .hero {
+    gap: 25px;
+    padding: 25px;
+  }
+
+  .hero-illustration {
+    flex-basis: 190px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .dashboard {
     grid-template-columns: 1fr;
+  }
+
+  .results-panel {
+    min-height: 350px;
+  }
+
+  .empty-state {
+    min-height: 280px;
+  }
+
+  .score-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+  .container {
+    width: 92%;
+    margin: 20px auto;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+    padding: 22px 18px;
+    margin-bottom: 20px;
+  }
+
+  .hero-illustration {
+    flex-basis: auto;
+  }
+
+  .hero-illustration svg {
+    max-width: 145px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .hero-tag {
+    font-size: 10px;
+  }
+
+  .analyzer-card,
+  .results-panel {
+    padding: 22px;
+  }
+
+  .section-heading h2,
+  .results-heading h2 {
+    font-size: 19px;
   }
 
   .skill-groups {
     grid-template-columns: 1fr;
   }
+
+  .score-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .empty-state {
+    min-height: 260px;
+  }
+
+  .empty-state-illustration svg {
+    width: 130px;
+  }
+
+  footer {
+    gap: 8px;
+    line-height: 1.6;
+  }
+
+  .footer-line {
+    width: 20px;
+    flex-shrink: 0;
+  }
 }
 
-#file-name {
-  font-weight: bold;
-  color: #4f46e5;
-  margin-bottom: 8px;
-  overflow-wrap: anywhere;
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .analyzer-card,
+  .results-panel {
+    padding: 18px;
+  }
+
+  .section-heading {
+    gap: 10px;
+  }
+
+  .heading-icon {
+    width: 38px;
+    height: 38px;
+  }
 }
 
-#file-status.file-selected {
-  color: #15803d;
-  font-weight: bold;
+/* ========================================
+   SHORT DESKTOP SCREEN ADJUSTMENT
+======================================== */
+
+@media (min-width: 901px) and (max-height: 850px) {
+  .hero {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .hero-illustration {
+    flex-basis: 145px;
+  }
+
+  .hero-illustration svg {
+    max-width: 145px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .analyzer-card,
+  .results-panel {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .section-heading {
+    margin-bottom: 9px;
+  }
+
+  .form-group {
+    margin-bottom: 8px;
+  }
+
+  .upload-box {
+    padding: 6px;
+  }
+
+  .upload-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  textarea {
+    height: 75px;
+    min-height: 75px;
+  }
+
+  button {
+    padding: 9px;
+  }
+
+  .empty-state {
+    min-height: 220px;
+  }
+
+  footer {
+    padding: 0;
+  }
 }
