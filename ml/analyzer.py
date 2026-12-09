@@ -1,13 +1,26 @@
 from pathlib import Path
+
 from ml.pdf_extractor import extract_text_from_pdf
 from ml.text_preprocessor import clean_text
 from ml.jd_processor import process_job_description
 from ml.skill_extractor import extract_skills
-from ml.skills import SKILLS
+from ml.skills import SKILLS, SKILL_CATEGORIES
 from ml.skill_matcher import compare_skills, calculate_match_percentage
 from ml.text_similarity import calculate_text_similarity
 from ml.semantic_similarity import calculate_semantic_similarity
 from ml.suggestion_generator import generate_suggestions
+
+
+def categorize_skills(skills):
+    categorized_skills = {}
+
+    for category, category_skills in SKILL_CATEGORIES.items():
+        matched = [skill for skill in category_skills if skill in skills]
+
+        if matched:
+            categorized_skills[category] = matched
+
+    return categorized_skills
 
 
 def analyze_resume(resume_pdf_path, jd_text):
@@ -44,6 +57,10 @@ def analyze_resume(resume_pdf_path, jd_text):
     # Calculate match percentage
     match_percentage = calculate_match_percentage(matching_skills, jd_skills)
 
+    # Categorize matching and missing skills
+    categorized_matching_skills = categorize_skills(matching_skills)
+    categorized_missing_skills = categorize_skills(missing_skills)
+
     # Generate improvement suggestions
     suggestions = generate_suggestions(missing_skills)
 
@@ -52,6 +69,8 @@ def analyze_resume(resume_pdf_path, jd_text):
         "jd_skills": jd_skills,
         "matching_skills": matching_skills,
         "missing_skills": missing_skills,
+        "categorized_matching_skills": categorized_matching_skills,
+        "categorized_missing_skills": categorized_missing_skills,
         "match_percentage": match_percentage,
         "text_similarity": text_similarity,
         "semantic_similarity": semantic_similarity,

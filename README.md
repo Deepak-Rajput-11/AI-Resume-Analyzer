@@ -285,6 +285,21 @@ The application is organized around three main components:
 
 **Status:** Technical audit completed.
 
+### Day 23 — Skill Database & Extraction Improvements
+
+- Expanded the skill database into 10 categorized groups.
+- Introduced skill aliases and canonical skill mapping.
+- Updated skill extraction to support aliases and prevent duplicate results.
+- Added automated tests for skill extraction.
+- Integrated categorized matching and missing skills into the analyzer.
+- Updated the frontend to display categorized skill results.
+- Tested the analyzer using a Junior Python Developer job description.
+- Verified the existing test suite with 18 passing tests.
+
+**Focus:** Skill Database, Extraction & Integration
+
+**Status:** Core improvements completed. UI refinement and further matching improvements pending.
+
 ## Upcoming Development
 
 - Generate resume improvement suggestions based on missing skills and job requirements.

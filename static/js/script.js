@@ -48,10 +48,33 @@ function createScoreCard(title, value) {
   `;
 }
 
+function createCategorizedSkills(categories, emptyMessage) {
+  const entries = Object.entries(categories || {});
+
+  if (!entries.length) {
+    return `<p>${emptyMessage}</p>`;
+  }
+
+  return entries
+    .map(([category, skills]) => {
+      return `
+        <div class="skill-category">
+          <h4>${escapeHTML(category)}</h4>
+          <div class="skill-list">
+            ${skills
+              .map((skill) => `<span>${escapeHTML(skill)}</span>`)
+              .join("")}
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const resume = document.getElementById("resume").files[0];
+  const resume = resumeInput.files[0];
   const jd_text = document.getElementById("jd_text").value;
 
   if (!resume) {
@@ -87,8 +110,6 @@ form.addEventListener("submit", function (event) {
       return response.json();
     })
     .then((data) => {
-      const matchingSkills = data.matching_skills || [];
-      const missingSkills = data.missing_skills || [];
       const suggestions = data.suggestions || [];
 
       resultsDiv.innerHTML = `
@@ -107,28 +128,18 @@ form.addEventListener("submit", function (event) {
 
           <div class="skill-card">
             <h3>Matching Skills</h3>
-            <div class="skill-list matching-skills">
-              ${
-                matchingSkills.length
-                  ? matchingSkills
-                      .map((skill) => `<span>${escapeHTML(skill)}</span>`)
-                      .join("")
-                  : "<p>No matching skills found.</p>"
-              }
-            </div>
+            ${createCategorizedSkills(
+              data.categorized_matching_skills,
+              "No matching skills found.",
+            )}
           </div>
 
           <div class="skill-card">
             <h3>Missing Skills</h3>
-            <div class="skill-list missing-skills">
-              ${
-                missingSkills.length
-                  ? missingSkills
-                      .map((skill) => `<span>${escapeHTML(skill)}</span>`)
-                      .join("")
-                  : "<p>No missing skills found.</p>"
-              }
-            </div>
+            ${createCategorizedSkills(
+              data.categorized_missing_skills,
+              "No missing skills found.",
+            )}
           </div>
 
         </div>
