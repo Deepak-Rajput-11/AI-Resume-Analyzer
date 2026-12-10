@@ -99,7 +99,6 @@ SKILL_CATEGORIES = {
 
 
 SKILL_ALIASES = {
-    "Py": "Python",
     "JS": "JavaScript",
     "TS": "TypeScript",
     "NodeJS": "Node.js",
@@ -111,13 +110,10 @@ SKILL_ALIASES = {
     "ML": "Machine Learning",
     "DL": "Deep Learning",
     "NLP": "Natural Language Processing",
-    "CV": "Computer Vision",
     "sklearn": "Scikit-learn",
     "scikit learn": "Scikit-learn",
-    "Keras": "TensorFlow",
     "GCP": "Google Cloud",
     "Azure": "Microsoft Azure",
-    "GitHub Actions": "GitHub Actions",
     "RESTful API": "REST API",
     "REST APIs": "REST API",
     "API Development": "REST API",
@@ -130,4 +126,9 @@ SKILL_ALIASES = {
 
 SKILLS = [
     skill for category_skills in SKILL_CATEGORIES.values() for skill in category_skills
+]
+
+ALTERNATIVE_SKILL_GROUPS = [
+    ["Flask", "Django"],
+    ["MySQL", "PostgreSQL"],
 ]
