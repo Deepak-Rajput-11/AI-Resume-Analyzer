@@ -492,6 +492,25 @@ button:disabled {
   margin-bottom: 16px;
 }
 
+/* Category grouping */
+
+.skill-category {
+  margin-bottom: 18px;
+}
+
+.skill-category:last-child {
+  margin-bottom: 0;
+}
+
+.skill-category h4 {
+  font-size: 13px;
+  font-weight: bold;
+  color: #475569;
+  margin-bottom: 10px;
+}
+
+/* Skill badges */
+
 .skill-list {
   display: flex;
   flex-wrap: wrap;
@@ -499,20 +518,36 @@ button:disabled {
 }
 
 .skill-list span {
+  display: inline-block;
   padding: 8px 12px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: bold;
+  line-height: 1.3;
 }
 
-.matching-skills span {
+.skill-category .skill-list span {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+/* Matching and missing skill colors */
+
+.skill-card:first-child .skill-list span {
   background: #dcfce7;
   color: #15803d;
 }
 
-.missing-skills span {
+.skill-card:nth-child(2) .skill-list span {
   background: #fee2e2;
   color: #b91c1c;
+}
+
+/* Empty skill messages */
+
+.skill-card > p {
+  color: #64748b;
+  font-size: 14px;
 }
 
 /* ========================================
@@ -530,8 +565,7 @@ button:disabled {
   font-size: 14px;
 }
 
-.suggestions-card p,
-.skill-list p {
+.suggestions-card p {
   color: #64748b;
   font-size: 14px;
 }

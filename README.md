@@ -300,6 +300,21 @@ The application is organized around three main components:
 
 **Status:** Core improvements completed. UI refinement and further matching improvements pending.
 
+### Day 24 — Skill Matching, Scoring & UI Improvements
+
+- Improved skill extraction to prevent overlapping skill matches.
+- Introduced explicitly defined alternative skill groups.
+- Updated skill matching to recognize equivalent alternatives.
+- Modified match percentage calculation to count alternative groups as one requirement.
+- Improved missing skill reporting for alternative requirements.
+- Refined categorized skill badges, spacing, and styling in the frontend.
+- Added automated tests for skill matching and alternative groups.
+- Verified the complete test suite with 24 passing tests.
+
+**Focus:** Skill Matching, Scoring & UI Refinement
+
+**Status:** Completed.
+
 ## Upcoming Development
 
 - Generate resume improvement suggestions based on missing skills and job requirements.
