@@ -315,6 +315,18 @@ The application is organized around three main components:
 
 **Status:** Completed.
 
+### Day 25 — Alternative Skill Matching Edge-Case Fix
+
+- Identified an issue where alternative skills could appear twice in matching results.
+- Updated the skill matcher to prevent duplicate matching entries.
+- Added an automated test for duplicate alternative-skill matches.
+- Verified alternative matching and missing-skill handling.
+- Verified the complete test suite with 25 passing tests.
+
+**Focus:** Skill Matching Reliability & Edge-Case Testing
+
+**Status:** Completed.
+
 ## Upcoming Development
 
 - Generate resume improvement suggestions based on missing skills and job requirements.

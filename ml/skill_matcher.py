@@ -9,7 +9,8 @@ def compare_skills(resume_skills, jd_skills):
     # Find exact matches and alternative matches.
     for skill in jd_skills:
         if skill in resume_skills:
-            matching_skills.append(skill)
+            if skill not in matching_skills:
+                matching_skills.append(skill)
             continue
 
         group = next(
