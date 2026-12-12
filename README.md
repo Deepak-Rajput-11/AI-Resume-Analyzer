@@ -327,6 +327,18 @@ The application is organized around three main components:
 
 **Status:** Completed.
 
+### Day 26 — Skill-Specific Improvement Suggestions
+
+- Expanded custom suggestions for additional skills in the skill database.
+- Added practical guidance for Django, PostgreSQL, NumPy, and Pytest.
+- Preserved generic fallback suggestions for unsupported skills.
+- Added automated tests for skill-specific suggestions.
+- Verified the complete test suite with 29 passing tests.
+
+**Focus:** Improvement Suggestions & Test Coverage
+
+**Status:** Completed.
+
 ## Upcoming Development
 
 - Generate resume improvement suggestions based on missing skills and job requirements.
