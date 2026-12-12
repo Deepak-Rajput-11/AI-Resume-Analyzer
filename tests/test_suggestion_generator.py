@@ -22,3 +22,27 @@ def test_empty_missing_skills():
     result = generate_suggestions([])
 
     assert result == []
+
+
+def test_django_suggestion():
+    result = generate_suggestions(["Django"])
+
+    assert "Django application" in result[0]
+
+
+def test_postgresql_suggestion():
+    result = generate_suggestions(["PostgreSQL"])
+
+    assert "PostgreSQL database" in result[0]
+
+
+def test_pytest_suggestion():
+    result = generate_suggestions(["Pytest"])
+
+    assert "automated tests" in result[0]
+
+
+def test_numpy_suggestion():
+    result = generate_suggestions(["NumPy"])
+
+    assert "numerical computing" in result[0]
