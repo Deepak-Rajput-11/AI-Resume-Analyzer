@@ -352,6 +352,21 @@ The application is organized around three main components:
 
 **Status:** Completed.
 
+### Day 28 — Role-Based Resume Analysis
+
+- Added a job role database with predefined requirements for Junior Python Developer.
+- Updated job description processing to support both custom job descriptions and predefined job roles.
+- Integrated role-based analysis into the analyzer and Flask backend.
+- Added a job role selector to the frontend.
+- Updated frontend JavaScript to handle custom JD and role-based submissions.
+- Added validation for missing and unknown job roles.
+- Added automated tests for job roles, JD processing, analyzer integration, and Flask routes.
+- Verified the complete test suite with 44 passing tests.
+
+**Focus:** Role-Based Analysis & Frontend Integration
+
+**Status:** Completed.
+
 ## Upcoming Development
 
 - Generate resume improvement suggestions based on missing skills and job requirements.

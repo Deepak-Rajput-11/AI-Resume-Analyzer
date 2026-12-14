@@ -6,6 +6,9 @@ const resumeInput = document.getElementById("resume");
 const fileName = document.getElementById("file-name");
 const fileStatus = document.getElementById("file-status");
 
+const jdInput = document.getElementById("jd_text");
+const roleInput = document.getElementById("role");
+
 resumeInput.addEventListener("change", function () {
   const file = this.files[0];
 
@@ -75,22 +78,37 @@ form.addEventListener("submit", function (event) {
   event.preventDefault();
 
   const resume = resumeInput.files[0];
-  const jd_text = document.getElementById("jd_text").value;
+  const jd_text = jdInput.value.trim();
+  const role = roleInput.value.trim();
 
   if (!resume) {
     resultsDiv.innerHTML = "<p>Please upload a resume.</p>";
     return;
   }
 
-  if (!jd_text.trim()) {
-    resultsDiv.innerHTML = "<p>Please enter a job description.</p>";
+  if (!jd_text && !role) {
+    resultsDiv.innerHTML =
+      "<p>Please enter a job description or select a job role.</p>";
+    return;
+  }
+
+  if (jd_text && role) {
+    resultsDiv.innerHTML =
+      "<p>Please use either a job description or a job role, not both.</p>";
     return;
   }
 
   const formData = new FormData();
 
   formData.append("resume", resume);
-  formData.append("jd_text", jd_text);
+
+  if (jd_text) {
+    formData.append("jd_text", jd_text);
+  }
+
+  if (role) {
+    formData.append("role", role);
+  }
 
   submitButton.disabled = true;
   submitButton.textContent = "Analyzing...";
@@ -115,7 +133,7 @@ form.addEventListener("submit", function (event) {
       resultsDiv.innerHTML = `
         <div class="results-header">
           <h2>Analysis Results</h2>
-          <p>Here's how your resume compares with the job description.</p>
+          <p>Here's how your resume compares with the selected requirements.</p>
         </div>
 
         <div class="score-grid">

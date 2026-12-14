@@ -8,7 +8,7 @@ def test_missing_resume():
     response = client.post("/analyze", data={"jd_text": "Python developer"})
 
     assert response.status_code == 400
-    assert b"Resume and job description are required!" in response.data
+    assert b"Resume and job description or job role are required!" in response.data
 
 
 def test_missing_jd():
@@ -17,7 +17,7 @@ def test_missing_jd():
     )
 
     assert response.status_code == 400
-    assert b"Resume and job description are required!" in response.data
+    assert b"Resume and job description or job role are required!" in response.data
 
 
 def test_non_pdf_file():

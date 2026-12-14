@@ -43,3 +43,21 @@ def test_analyze_resume_empty_jd():
 
     with pytest.raises(ValueError, match="Job description cannot be empty."):
         analyze_resume("Main_Resume.pdf", "   ")
+
+
+def test_analyze_resume_with_job_role():
+    results = analyze_resume("Main_Resume.pdf", role="Junior Python Developer")
+
+    assert "jd_skills" in results
+    assert "Python" in results["jd_skills"]
+    assert "Flask" in results["jd_skills"]
+    assert isinstance(results["matching_skills"], list)
+
+
+def test_analyze_resume_with_unknown_role():
+    import pytest
+
+    with pytest.raises(
+        ValueError, match="Job description or valid job role is required."
+    ):
+        analyze_resume("Main_Resume.pdf", role="Unknown Role")

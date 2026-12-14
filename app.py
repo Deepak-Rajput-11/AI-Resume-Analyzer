@@ -22,10 +22,11 @@ def home():
 @app.route("/analyze", methods=["POST"])
 def analyze():
     resume = request.files.get("resume")
-    jd_text = request.form.get("jd_text")
+    jd_text = request.form.get("jd_text", "").strip()
+    role = request.form.get("role", "").strip()
 
-    if not resume or not jd_text:
-        return "Resume and job description are required!", 400
+    if not resume or (not jd_text and not role):
+        return "Resume and job description or job role are required!", 400
 
     if not resume.filename:
         return "No file selected!", 400
@@ -48,7 +49,11 @@ def analyze():
         resume_path = temp_file.name
 
     try:
-        results = analyze_resume(resume_path, jd_text)
+        results = analyze_resume(
+            resume_path, jd_text=jd_text or None, role=role or None
+        )
+    except ValueError as error:
+        return str(error), 400
     except Exception:
         return "An error occurred while analyzing the resume.", 500
     finally:

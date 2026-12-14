@@ -309,6 +309,31 @@ textarea:focus {
 }
 
 /* ========================================
+   JOB ROLE SELECTOR
+======================================== */
+
+select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #d5d9e2;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition:
+    border 0.2s,
+    box-shadow 0.2s;
+}
+
+select:focus {
+  border-color: #7565f5;
+  box-shadow: 0 0 0 3px rgba(117, 101, 245, 0.1);
+}
+
+/* ========================================
    ANALYZE BUTTON
 ======================================== */
 
@@ -687,6 +712,10 @@ footer {
     padding: 10px;
   }
 
+  select {
+    padding: 10px;
+  }
+
   button {
     padding: 11px;
   }
@@ -887,6 +916,10 @@ footer {
   textarea {
     height: 75px;
     min-height: 75px;
+  }
+
+  select {
+    padding: 8px 10px;
   }
 
   button {

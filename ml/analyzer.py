@@ -23,7 +23,7 @@ def categorize_skills(skills):
     return categorized_skills
 
 
-def analyze_resume(resume_pdf_path, jd_text):
+def analyze_resume(resume_pdf_path, jd_text=None, role=None):
 
     if not resume_pdf_path:
         raise ValueError("Resume PDF path is required.")
@@ -31,15 +31,18 @@ def analyze_resume(resume_pdf_path, jd_text):
     if not Path(resume_pdf_path).is_file():
         raise FileNotFoundError("Resume PDF file was not found.")
 
-    if not jd_text or not jd_text.strip():
+    if (not jd_text or not jd_text.strip()) and not role:
         raise ValueError("Job description cannot be empty.")
 
     # Extract and clean resume text
     resume_text = extract_text_from_pdf(resume_pdf_path)
     cleaned_resume = clean_text(resume_text)
 
-    # Process job description
-    cleaned_jd = process_job_description(jd_text)
+    # Process job description or job role
+    cleaned_jd = process_job_description(jd_text, role)
+
+    if not cleaned_jd:
+        raise ValueError("Job description or valid job role is required.")
 
     # Calculate text similarity
     text_similarity = calculate_text_similarity(cleaned_resume, cleaned_jd)
