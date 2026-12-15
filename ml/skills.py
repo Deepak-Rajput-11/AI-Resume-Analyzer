@@ -31,6 +31,7 @@ SKILL_CATEGORIES = {
         "MongoDB",
         "Redis",
         "Firebase",
+        "Microsoft SQL Server",
     ],
     "Development Tools": [
         "Git",
@@ -40,6 +41,7 @@ SKILL_CATEGORIES = {
         "VS Code",
         "Postman",
         "Jupyter Notebook",
+        "Bash",
     ],
     "Web Technologies": [
         "HTML",
@@ -56,6 +58,7 @@ SKILL_CATEGORIES = {
         "DBMS",
         "Operating Systems",
         "Computer Networks",
+        "Networking",
     ],
     "Data Science": [
         "NumPy",
@@ -66,6 +69,7 @@ SKILL_CATEGORIES = {
         "Statistics",
         "Data Analysis",
         "Data Visualization",
+        "Apache Spark",
     ],
     "AI and Machine Learning": [
         "Machine Learning",
@@ -118,6 +122,9 @@ SKILL_ALIASES = {
     "REST APIs": "REST API",
     "API Development": "REST API",
     "Object Oriented Programming (OOP)": "OOP",
+    "MSSQL": "Microsoft SQL Server",
+    "MS SQL Server": "Microsoft SQL Server",
+    "Apache Spark": "Apache Spark",
 }
 
 
@@ -128,7 +135,9 @@ SKILLS = [
     skill for category_skills in SKILL_CATEGORIES.values() for skill in category_skills
 ]
 
+
 ALTERNATIVE_SKILL_GROUPS = [
     ["Flask", "Django"],
     ["MySQL", "PostgreSQL"],
+    ["Data Structures", "Data Structures and Algorithms"],
 ]

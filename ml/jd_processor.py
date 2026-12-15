@@ -11,9 +11,6 @@ def process_job_description(jd_text=None, role=None):
         requirements = get_job_requirements(role)
 
         if requirements:
-            skills = requirements["required_skills"]
-            role_text = " ".join(skills)
-
-            return clean_text(role_text)
+            return clean_text(requirements["job_description"])
 
     return ""

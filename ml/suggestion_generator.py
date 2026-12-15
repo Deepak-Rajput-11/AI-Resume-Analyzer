@@ -31,6 +31,7 @@ def generate_suggestions(missing_skills):
         "MongoDB": "Showcase projects demonstrating document storage, queries, and database integration.",
         "Redis": "Highlight applications using Redis for caching, fast data access, or session management.",
         "Firebase": "Showcase applications using Firebase for authentication, database storage, or backend services.",
+        "Microsoft SQL Server": "Highlight a project where you used Microsoft SQL Server to design tables, write queries, or manage relational data.",
         # Development Tools
         "Git": "Highlight collaborative development, version control, and meaningful Git usage.",
         "GitHub": "Showcase GitHub repositories with documented projects, commits, and version control practices.",
@@ -39,6 +40,7 @@ def generate_suggestions(missing_skills):
         "VS Code": "Highlight development workflows using VS Code, including debugging and useful extensions.",
         "Postman": "Showcase API testing using Postman, including requests, responses, and collections.",
         "Jupyter Notebook": "Highlight data analysis or machine learning experiments documented in Jupyter Notebooks.",
+        "Bash": "Showcase shell scripts using Bash to automate tasks, manage files, or execute system commands.",
         # Web Technologies
         "HTML": "Highlight web projects demonstrating structured and accessible HTML.",
         "CSS": "Showcase web projects demonstrating responsive layouts and styling.",
@@ -53,6 +55,7 @@ def generate_suggestions(missing_skills):
         "DBMS": "Highlight knowledge of database design, normalization, relationships, and query management.",
         "Operating Systems": "Showcase practical knowledge of processes, threads, memory management, or operating system concepts.",
         "Computer Networks": "Highlight knowledge of networking concepts such as TCP/IP, HTTP, DNS, and network communication.",
+        "Networking": "Highlight practical knowledge of network protocols, IP addressing, connectivity, and network troubleshooting.",
         # Data Science
         "NumPy": "Showcase numerical computing projects involving NumPy arrays, operations, and data manipulation.",
         "Pandas": "Include projects demonstrating data cleaning, manipulation, and analysis using Pandas.",
@@ -62,6 +65,7 @@ def generate_suggestions(missing_skills):
         "Statistics": "Highlight projects involving statistical analysis, probability, and interpretation of data.",
         "Data Analysis": "Showcase projects involving data cleaning, exploration, analysis, and meaningful insights.",
         "Data Visualization": "Highlight projects presenting data insights through clear and informative visualizations.",
+        "Apache Spark": "Showcase projects using Apache Spark for distributed data processing and large-scale data analysis.",
         # AI and Machine Learning
         "Machine Learning": "Showcase ML projects involving data preprocessing, model training, and evaluation.",
         "Deep Learning": "Highlight projects involving neural networks, model training, and deep learning applications.",

@@ -4,30 +4,31 @@ An NLP and Machine Learning-powered application that analyzes resumes against jo
 
 ## Overview
 
-AI Resume Analyzer aims to help job seekers evaluate how well their resumes match a particular job description.
+AI Resume Analyzer is a web application that evaluates how well a resume matches a particular job description or predefined job role.
 
 The application extracts text from PDF resumes, processes job requirements, identifies matching and missing skills, and calculates resume-to-job relevance scores.
 
-The project combines traditional NLP techniques and semantic similarity to go beyond basic keyword matching.
+It combines traditional NLP techniques, keyword-based skill matching, and semantic similarity to provide a more comprehensive resume analysis.
+
+Users can also receive skill-specific improvement suggestions based on the skills missing from their resumes.
 
 ## Features
 
 - Upload resumes in PDF format.
-- Extract text from resumes.
-- Process job descriptions.
+- Extract and preprocess text from PDF resumes.
+- Analyze resumes against custom job descriptions.
+- Select from 20 predefined job roles.
+- Extract skills using keyword matching, regular expressions, and skill aliases.
 - Identify matching and missing skills.
-- Calculate skill match percentage.
+- Display matching and missing skills by category.
+- Calculate skill match percentage with alternative skill-group handling.
 - Calculate TF-IDF-based text similarity.
 - Calculate semantic similarity using Sentence Transformers.
-- Validate user inputs on the frontend and backend.
-- Display analysis results through a web interface.
+- Generate skill-specific resume improvement suggestions.
+- Validate user inputs on both frontend and backend.
+- Display analysis results through an interactive web interface.
 - Provide loading feedback during resume analysis.
-- Generate rule-based resume improvement suggestions based on missing skills.
-- Generate skill-specific resume improvement suggestions using a rule-based system.
-
-**Note:** Resume improvement suggestions are planned for a future development stage.
-
-**Note:** Features are being implemented progressively during development.
+- Handle invalid uploads and backend errors.
 
 ## Technology Stack
 
@@ -37,18 +38,19 @@ The project combines traditional NLP techniques and semantic similarity to go be
 | Flask                 | Backend framework                          |
 | HTML, CSS, JavaScript | Frontend development                       |
 | PyMuPDF               | PDF text extraction                        |
+| Regular Expressions   | Skill extraction and text matching         |
 | Scikit-learn          | TF-IDF vectorization and cosine similarity |
 | Sentence Transformers | Semantic embeddings and similarity         |
-| Pytest                | Testing                                    |
+| Pytest                | Automated testing                          |
 | Git & GitHub          | Version control                            |
 
 ## Project Architecture
 
 The application is organized around three main components:
 
-1. **Frontend:** Handles resume uploads, job description input, and result presentation.
-2. **Backend:** Handles application requests, file processing, and communication between components.
-3. **NLP/ML Engine:** Processes resume and job description text and performs matching and similarity analysis.
+1. **Frontend:** Handles resume uploads, job description input, predefined job role selection, and analysis result presentation.
+2. **Backend:** Handles application requests, file validation, temporary file management, and communication between components.
+3. **NLP/ML Engine:** Processes resume and job description text, extracts skills, calculates matching scores, and generates improvement suggestions.
 
 ## Development Progress
 
@@ -201,7 +203,7 @@ The application is organized around three main components:
 - Implemented fallback suggestions for skills without predefined recommendations.
 - Tested skill-specific suggestions through the frontend.
 
-### Day 16 – Unit Testing with Pytest
+### Day 16 — Unit Testing with Pytest
 
 - Created unit tests for the suggestion generator.
 - Tested skill-specific suggestions for known skills.
@@ -212,7 +214,7 @@ The application is organized around three main components:
 
 **Result:** All 3 tests passed.
 
-### Day 17 – Analyzer Integration Testing
+### Day 17 — Analyzer Integration Testing
 
 - Created automated tests for the complete resume analyzer.
 - Verified the expected result structure and data types.
@@ -222,7 +224,7 @@ The application is organized around three main components:
 
 **Result:** All 3 tests passed.
 
-### Day 18 – Backend Testing and API Integration
+### Day 18 — Backend Testing and API Integration
 
 - Converted Flask validation checks into automated Pytest tests.
 - Converted manual API testing into automated Flask test-client testing.
@@ -256,7 +258,7 @@ The application is organized around three main components:
 
 **Frontend:** HTML, CSS, JavaScript
 
-**Status:** Initial frontend redesign completed. Dashboard layout improvements will continue in the next session.
+**Status:** Initial frontend redesign completed. Dashboard layout improvements continued in the next session.
 
 ### Day 21 — Dashboard Layout Refinement
 
@@ -298,7 +300,7 @@ The application is organized around three main components:
 
 **Focus:** Skill Database, Extraction & Integration
 
-**Status:** Core improvements completed. UI refinement and further matching improvements pending.
+**Status:** Core improvements completed. Further matching improvements continued in subsequent sessions.
 
 ### Day 24 — Skill Matching, Scoring & UI Improvements
 
@@ -341,7 +343,7 @@ The application is organized around three main components:
 
 ### Day 27 — Complete Skill-Specific Improvement Suggestions
 
-- Expanded custom improvement suggestions to cover all 65 skills in the skill database.
+- Expanded custom improvement suggestions to cover all 65 skills in the skill database at that stage.
 - Added practical resume guidance across all 10 skill categories.
 - Removed duplicate Django suggestion entry.
 - Preserved generic fallback suggestions for unsupported skills.
@@ -354,7 +356,7 @@ The application is organized around three main components:
 
 ### Day 28 — Role-Based Resume Analysis
 
-- Added a job role database with predefined requirements for Junior Python Developer.
+- Added an initial job role database with predefined requirements for Junior Python Developer.
 - Updated job description processing to support both custom job descriptions and predefined job roles.
 - Integrated role-based analysis into the analyzer and Flask backend.
 - Added a job role selector to the frontend.
@@ -367,16 +369,39 @@ The application is organized around three main components:
 
 **Status:** Completed.
 
+### Day 29 — Expanded Job Role Database & Analysis Improvements
+
+- Expanded predefined job roles from 1 to 20 across software development, web development, data, AI/ML, testing, cloud, and database domains.
+- Added standardized job descriptions for all predefined roles while preserving their required skill lists.
+- Expanded the skill database to support all role requirements.
+- Added custom improvement suggestions for newly supported skills.
+- Updated the frontend role selector with all 20 job roles.
+- Fixed similarity consistency between custom job descriptions and predefined role analysis when both use the same description.
+- Improved skill matching to prevent overlapping requirements from being counted separately.
+- Added alternative skill grouping for Data Structures and Data Structures and Algorithms.
+- Added and verified automated tests for role registration, skill compatibility, role lookup, and job description processing.
+- Verified the complete test suite with 47 passing tests.
+- Tested custom JD and predefined role analysis through the actual web interface.
+
+**Focus:** Job Role Expansion, Skill Matching & Similarity Consistency
+
+**Status:** Completed.
+
 ## Upcoming Development
 
-- Generate resume improvement suggestions based on missing skills and job requirements.
 - Perform final application testing and debugging.
+- Review the complete application and improve any remaining issues.
 - Deploy the application.
+- Update project documentation as new features are added.
 
 ## Project Status
 
-The application currently supports PDF resume uploads, text extraction and preprocessing, keyword-based skill extraction, skill matching, missing skill identification, input validation, TF-IDF-based text similarity, and semantic similarity using Sentence Transformers.
+The AI Resume Analyzer currently supports PDF resume uploads, text extraction and preprocessing, keyword-based skill extraction, skill aliases, categorized skill matching, and identification of matching and missing requirements.
 
-The Flask backend and frontend are integrated, and analysis results are displayed through the web interface. Frontend validation, error handling, loading feedback, and lazy model loading have also been implemented.
+Users can analyze resumes against custom job descriptions or choose from 20 predefined job roles. The application calculates skill match percentage, TF-IDF-based text similarity, and semantic similarity using Sentence Transformers.
 
-The project is currently under development, with resume improvement suggestions, final testing, and deployment remaining.
+It also generates skill-specific improvement suggestions based on missing skills and provides a web interface with frontend validation, error handling, and loading feedback.
+
+The Flask backend, frontend, and NLP/ML analysis components are integrated. The automated test suite currently contains **47 passing tests**.
+
+**Current Stage:** Final Testing & Deployment Preparation.
