@@ -13,3 +13,9 @@ uploads/*
 
 # Pytest cache
 .pytest_cache/
+
+# Local testing resume
+Main_Resume.pdf
+
+# Temporary files
+*.tmp
