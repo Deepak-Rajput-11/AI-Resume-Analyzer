@@ -1,9 +1,15 @@
+import os
+
 model = None
 
 
 def calculate_semantic_similarity(resume_text, jd_text):
 
     global model
+
+    # Disable semantic similarity on limited-memory deployments
+    if os.getenv("DISABLE_SEMANTIC_SIMILARITY") == "1":
+        return None
 
     if model is None:
         from sentence_transformers import SentenceTransformer

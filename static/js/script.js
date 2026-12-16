@@ -38,6 +38,16 @@ function escapeHTML(value) {
 }
 
 function createScoreCard(title, value) {
+  if (value === null || value === undefined) {
+    return `
+      <div class="score-card">
+        <h3>${title}</h3>
+        <p class="score-value">Unavailable</p>
+        <p>Disabled on this deployment.</p>
+      </div>
+    `;
+  }
+
   const score = Math.max(0, Math.min(100, Number(value) || 0));
 
   return `
