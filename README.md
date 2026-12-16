@@ -12,6 +12,16 @@ It combines traditional NLP techniques, keyword-based skill matching, and semant
 
 Users can also receive skill-specific improvement suggestions based on the skills missing from their resumes.
 
+## Screenshots
+
+### Dashboard
+
+![AI Resume Analyzer Dashboard](screenshots/dashboard.png)
+
+### Analysis Results
+
+![Resume Analysis Results](screenshots/analysis-results.png)
+
 ## Features
 
 - Upload resumes in PDF format.
@@ -43,6 +53,7 @@ Users can also receive skill-specific improvement suggestions based on the skill
 | Sentence Transformers | Semantic embeddings and similarity         |
 | Pytest                | Automated testing                          |
 | Git & GitHub          | Version control                            |
+| Gunicorn              | Production WSGI server                     |
 
 ## Project Architecture
 
@@ -343,7 +354,7 @@ The application is organized around three main components:
 
 ### Day 27 — Complete Skill-Specific Improvement Suggestions
 
-- Expanded custom improvement suggestions to cover all 65 skills in the skill database at that stage.
+- Expanded custom improvement suggestions to cover all 69 skills in the skill database at that stage.
 - Added practical resume guidance across all 10 skill categories.
 - Removed duplicate Django suggestion entry.
 - Preserved generic fallback suggestions for unsupported skills.
@@ -387,21 +398,72 @@ The application is organized around three main components:
 
 **Status:** Completed.
 
-## Upcoming Development
+## Installation & Setup
 
-- Perform final application testing and debugging.
-- Review the complete application and improve any remaining issues.
-- Deploy the application.
-- Update project documentation as new features are added.
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Deepak-Rajput-11/AI-Resume-Analyzer.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd AI-Resume-Analyzer
+   ```
+
+3. Create and activate a virtual environment:
+
+   ```bash
+   python -m venv venv
+   ```
+
+4. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. Run the Flask application:
+
+   ```bash
+   python app.py
+   ```
+
+6. Open the application at:
+
+   `http://127.0.0.1:5000/`
+
+## Live Demo
+
+**Live Application:** https://ai-resume-analyzer-5hkr.onrender.com
+
+The application is deployed on Render.
+
+### Deployment Note
+
+The free Render instance has limited memory (512 MB). Therefore, semantic similarity is disabled on the live deployment to prevent memory-related crashes.
+
+- Skill Match: Available
+- Text Similarity: Available
+- Semantic Similarity: Available locally, disabled on the free deployment.
+
+Semantic similarity continues to work in the local development environment.
 
 ## Project Status
 
-The AI Resume Analyzer currently supports PDF resume uploads, text extraction and preprocessing, keyword-based skill extraction, skill aliases, categorized skill matching, and identification of matching and missing requirements.
+The AI Resume Analyzer is a completed full-stack NLP and Machine Learning project.
+
+It supports PDF resume uploads, text extraction and preprocessing, keyword-based skill extraction, skill aliases, categorized skill matching, and identification of matching and missing requirements.
 
 Users can analyze resumes against custom job descriptions or choose from 20 predefined job roles. The application calculates skill match percentage, TF-IDF-based text similarity, and semantic similarity using Sentence Transformers.
 
 It also generates skill-specific improvement suggestions based on missing skills and provides a web interface with frontend validation, error handling, and loading feedback.
 
-The Flask backend, frontend, and NLP/ML analysis components are integrated. The automated test suite currently contains **47 passing tests**.
+The Flask backend, frontend, and NLP/ML components are fully integrated and deployed.
 
-**Current Stage:** Final Testing & Deployment Preparation.
+**Automated Testing:** 47 passing tests.
+
+**Deployment:** Live on Render.
+
+**Project Status:** Completed.
