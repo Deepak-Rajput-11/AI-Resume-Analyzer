@@ -12,16 +12,6 @@ It combines traditional NLP techniques, keyword-based skill matching, and semant
 
 Users can also receive skill-specific improvement suggestions based on the skills missing from their resumes.
 
-## Screenshots
-
-### Dashboard
-
-![AI Resume Analyzer Dashboard](screenshots/dashboard.png)
-
-### Analysis Results
-
-![Resume Analysis Results](screenshots/analysis-results.png)
-
 ## Features
 
 - Upload resumes in PDF format.
@@ -39,6 +29,20 @@ Users can also receive skill-specific improvement suggestions based on the skill
 - Display analysis results through an interactive web interface.
 - Provide loading feedback during resume analysis.
 - Handle invalid uploads and backend errors.
+
+## Screenshots
+
+### Dashboard
+
+![AI Resume Analyzer Dashboard](screenshots/dashboard.png)
+
+### Analysis Results
+
+![Analysis Scores and Skills](screenshots/analysis-results-1.png)
+
+### Improvement Suggestions
+
+![Missing Skills and Improvement Suggestions](screenshots/analysis-results-2.png)
 
 ## Technology Stack
 
